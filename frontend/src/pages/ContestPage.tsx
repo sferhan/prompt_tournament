@@ -1,11 +1,12 @@
-import { useParams, useNavigate } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import { api, type Contest, type Page, type Prompt } from "../api";
-import {Stack, Typography, Card, CardContent, TextField, Button, Box, Dialog} from "@mui/material";
+import {Box, Button, Card, CardContent, Dialog,Stack, TextField, Typography} from "@mui/material";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
+import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import BattleWidget from "../widgets/BattleWidget";
+import { useNavigate,useParams } from "react-router-dom";
+
+import { api, type Contest, type Page, type Prompt } from "../api";
 import {useAuth} from "../contexts/ContextProviders";
+import BattleWidget from "../widgets/BattleWidget";
 
 function CreatePromptDialog({open,onClose,contestId}:{open:boolean;onClose:()=>void,contestId:string}){
   const [text,setText]=useState("");

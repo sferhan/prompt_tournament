@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { Button, Card, CardContent, Chip, Divider,LinearProgress, Stack, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom"
-import { api, type BattlePayload } from "../api";
-import { Stack, Card, CardContent, Typography, Button, Chip, LinearProgress, Divider } from "@mui/material";
+import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import { useNavigate } from "react-router-dom"
+
+import { api, type BattlePayload } from "../api";
 import {useAuth} from "../contexts/ContextProviders";
 
 export default function BattleWidget({contestId}:{contestId?:number}){
@@ -28,7 +29,7 @@ export default function BattleWidget({contestId}:{contestId?:number}){
 
   const vote = useMutation({
     mutationFn: async (winner:"A"|"B"|"TIE")=>{
-      if(!battle) return;
+      if(!battle) {return;}
       return api.post("/votes/", {
         contest: battle.contest.id,
         prompt_a: battle.promptA.id,

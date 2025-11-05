@@ -1,15 +1,16 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
-import { AppBar, Toolbar, Typography, Container, Button, Avatar, Box, ThemeProvider } from "@mui/material";
-import theme from "./theme";
+import { AppBar, Avatar, Box, Button, Container, ThemeProvider,Toolbar, Typography } from "@mui/material";
+import {LocalizationProvider} from "@mui/x-date-pickers";
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Link, Route, Routes, useNavigate } from "react-router-dom";
+
 import { AuthProvider } from "./contexts/AuthContext";
-import Landing from "./pages/Landing";
+import {useAuth} from "./contexts/ContextProviders";
 import ContestPage from "./pages/ContestPage";
+import Landing from "./pages/Landing";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
-import {LocalizationProvider} from "@mui/x-date-pickers";
-import {useAuth} from "./contexts/ContextProviders";
+import theme from "./theme";
 
 const qc = new QueryClient();
 

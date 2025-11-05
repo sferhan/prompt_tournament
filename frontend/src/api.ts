@@ -9,8 +9,8 @@ export type Page<T> = { count:number; next:string|null; previous:string|null; re
 export type User = { id:number|null; username:string|null; };
 
 export function setAuthToken(token: string | null) {
-  if (token) api.defaults.headers.common["Authorization"] = `Token ${token}`;
-  else delete api.defaults.headers.common["Authorization"];
+  if (token) {api.defaults.headers.common["Authorization"] = `Token ${token}`;}
+  else {delete api.defaults.headers.common["Authorization"];}
 }
 
 export async function tokenLogin(username:string, password:string){

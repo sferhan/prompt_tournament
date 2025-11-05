@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
+import { setAuthToken, tokenLogin, tokenLogout,tokenSignup, type User } from "../api";
+
 import {AuthContext} from "./ContextDefinitions";
-import { type User, setAuthToken, tokenLogin, tokenSignup, tokenLogout } from "../api";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
