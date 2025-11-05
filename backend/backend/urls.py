@@ -3,7 +3,11 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 
 from backend.auth_views import TokenLogin, TokenSignup, TokenLogout
-from backend.views import ContestViewSet, VoteViewSet, PromptViewSet, Me, Login, Logout, Signup, next_battle
+from backend.views.prompt import PromptViewSet
+from backend.views.vote import VoteViewSet
+from backend.views.contest import ContestViewSet
+from backend.views.battle import next_battle
+from backend.views.user import Me, Login, Logout, Signup
 
 router = DefaultRouter()
 router.register(r"contests", ContestViewSet, basename="contest")
