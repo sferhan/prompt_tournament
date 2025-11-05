@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-do
 import { AppBar, Toolbar, Typography, Container, Button, Avatar, Box, ThemeProvider } from "@mui/material";
 import theme from "./theme";
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import { AuthProvider, useAuth } from "./AuthContext";
+import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import Landing from "./pages/Landing";
 import ContestPage from "./pages/ContestPage";
 import LoginPage from "./pages/LoginPage";

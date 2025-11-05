@@ -5,8 +5,8 @@ import { Box, Button, Dialog, Stack, TextField, Typography, Card, CardContent } 
 import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import BattleWidget from "../BattleWidget";
-import {useAuth} from "../AuthContext";
+import BattleWidget from "../widgets/BattleWidget";
+import {useAuth} from "../contexts/AuthContext";
 import dayjs, {Dayjs} from "dayjs";
 
 function CreateContestDialog({open,onClose}:{open:boolean;onClose:()=>void}){

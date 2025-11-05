@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { type User, setAuthToken, tokenLogin, tokenSignup, tokenLogout } from "./api";
+import { type User, setAuthToken, tokenLogin, tokenSignup, tokenLogout } from "../api";
 
 const Ctx = createContext<{
   user: User|null;

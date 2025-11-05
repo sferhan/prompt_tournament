@@ -1,6 +1,6 @@
 import { Card, CardContent, Stack, TextField, Button, Typography } from "@mui/material";
 import { useState } from "react";
-import { useAuth } from "../AuthContext";
+import { useAuth } from "../contexts/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
 
 export default function LoginPage(){

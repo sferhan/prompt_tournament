@@ -4,8 +4,8 @@ import { api, type Contest, type Page, type Prompt } from "../api";
 import {Stack, Typography, Card, CardContent, TextField, Button, Box, Dialog} from "@mui/material";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
 import { useMemo, useState } from "react";
-import BattleWidget from "../BattleWidget";
-import {useAuth} from "../AuthContext";
+import BattleWidget from "../widgets/BattleWidget";
+import {useAuth} from "../contexts/AuthContext";
 
 function CreatePromptDialog({open,onClose,contestId}:{open:boolean;onClose:()=>void,contestId:string}){
   const [text,setText]=useState("");
