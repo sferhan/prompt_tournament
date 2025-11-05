@@ -1,0 +1,27 @@
+import { Card, CardContent, Stack, TextField, Button, Typography } from "@mui/material";
+import { useState } from "react";
+import { useAuth } from "../AuthContext";
+import { useNavigate, Link } from "react-router-dom";
+
+export default function LoginPage(){
+  const [u,setU]=useState(""); const [p,setP]=useState(""); const [e,setE]=useState<string|null>(null);
+  const {login} = useAuth(); const nav=useNavigate();
+  const submit = async ()=>{
+    setE(null);
+    try{ await login(u,p); nav("/"); } catch(err:any){ setE(err?.response?.data?.detail || "Login failed"); }
+  };
+  return (
+    <Card sx={{maxWidth:440, mx:"auto", mt:6}}>
+      <CardContent>
+        <Typography variant="h5" sx={{mb:2}}>Sign in</Typography>
+        <Stack spacing={2}>
+          <TextField label="Username" value={u} onChange={e=>setU(e.target.value)}/>
+          <TextField label="Password" value={p} onChange={e=>setP(e.target.value)} type="password"/>
+          {e && <Typography color="error">{e}</Typography>}
+          <Button variant="contained" onClick={submit}>Login</Button>
+          <Typography variant="body2">New here? <Link to="/signup">Create an account</Link></Typography>
+        </Stack>
+      </CardContent>
+    </Card>
+  );
+}
