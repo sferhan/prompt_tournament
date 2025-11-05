@@ -1,7 +1,7 @@
 import { Card, CardContent, Stack, TextField, Button, Typography } from "@mui/material";
 import { useState } from "react";
-import { useAuth } from "../contexts/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
+import {useAuth} from "../contexts/ContextProviders";
 
 export default function SignupPage(){
   const [u,setU]=useState(""); const [p,setP]=useState(""); const [e,setE]=useState<string|null>(null);
@@ -11,8 +11,8 @@ export default function SignupPage(){
     try {
       await signup(u,p);
       nav("/");
-    } catch(err:any){
-      setE(err?.response?.data?.detail || "Signup failed");
+    } catch(err:unknown){
+      setE(`Signup failed. Detail: ${err}`);
     }
   };
   return (

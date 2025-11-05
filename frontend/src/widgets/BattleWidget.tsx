@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom"
 import { api, type BattlePayload } from "../api";
 import { Stack, Card, CardContent, Typography, Button, Chip, LinearProgress, Divider } from "@mui/material";
 import ReactMarkdown from "react-markdown";
-import {useAuth} from "../contexts/AuthContext";
+import {useAuth} from "../contexts/ContextProviders";
 
 export default function BattleWidget({contestId}:{contestId?:number}){
   const [battle, setBattle] = useState<BattlePayload|null>(null);

@@ -6,8 +6,8 @@ import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import BattleWidget from "../widgets/BattleWidget";
-import {useAuth} from "../contexts/AuthContext";
 import dayjs, {Dayjs} from "dayjs";
+import {useAuth} from "../contexts/ContextProviders";
 
 function CreateContestDialog({open,onClose}:{open:boolean;onClose:()=>void}){
   const [title,setTitle]=useState("");

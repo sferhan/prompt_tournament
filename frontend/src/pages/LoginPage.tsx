@@ -1,14 +1,20 @@
 import { Card, CardContent, Stack, TextField, Button, Typography } from "@mui/material";
 import { useState } from "react";
-import { useAuth } from "../contexts/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
+import {useAuth} from "../contexts/ContextProviders";
 
 export default function LoginPage(){
-  const [u,setU]=useState(""); const [p,setP]=useState(""); const [e,setE]=useState<string|null>(null);
+  const [u,setU]=useState("");
+  const [p,setP]=useState("");
+  const [e,setE]=useState<string|null>(null);
   const {login} = useAuth(); const nav=useNavigate();
   const submit = async ()=>{
     setE(null);
-    try{ await login(u,p); nav("/"); } catch(err:any){ setE(err?.response?.data?.detail || "Login failed"); }
+    try {
+      await login(u,p); nav("/");
+    } catch(err:unknown) {
+      setE(`Login failed. Detail: ${err}`);
+    }
   };
   return (
     <Card sx={{maxWidth:440, mx:"auto", mt:6}}>
